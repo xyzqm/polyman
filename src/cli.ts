@@ -30,6 +30,8 @@ import {
 } from './actions';
 import { printComprehensiveHelp } from './help';
 
+import { getProblemId } from './helpers/remote/utils';
+
 const program = new Command();
 
 /**
@@ -457,9 +459,13 @@ remote
  * polyman remote view ./my-problem
  * */
 remote
-  .command('view <problem-id>')
+  .command('view [problem-id]')
   .description('View problem details from Polygon')
-  .action(remoteViewProblemAction);
+  .action(async (problemId: string | undefined) => {
+    const resolvedProblemId =
+      problemId !== undefined ? problemId : String(getProblemId('.'));
+    await remoteViewProblemAction(resolvedProblemId);
+  });
 
 /**
  * Command: remote commit <problem-id> <message>
@@ -469,9 +475,13 @@ remote
  * polyman remote commit ./my-problem "Fixed validator"
  * */
 remote
-  .command('commit <problem-id> <message>')
+  .command('commit <message> [problem-id]')
   .description('Commit changes to Polygon problem')
-  .action(remoteCommitProblemAction);
+  .action(async (message: string, problemId: string | undefined) => {
+    const resolvedProblemId =
+      problemId !== undefined ? problemId : String(getProblemId('.'));
+    await remoteCommitProblemAction(resolvedProblemId, message);
+  });
 
 /**
  * Command: remote package <problem-id> <type>
@@ -481,8 +491,12 @@ remote
  * polyman remote package ./my-problem full
  * */
 remote
-  .command('package <problem-id> <type>')
+  .command('package <type> [problem-id]')
   .description('Build problem package on Polygon')
-  .action(remotePackageProblemAction);
+  .action(async (type: string, problemId: string | undefined) => {
+    const resolvedProblemId =
+      problemId !== undefined ? problemId : String(getProblemId('.'));
+    await remotePackageProblemAction(resolvedProblemId, type);
+  });
 
 program.parse(process.argv);
