@@ -51,7 +51,7 @@ export async function compileCPP(sourcePath: string): Promise<void> {
   }
 
   const outputPath = absolutePath.replace('.cpp', '');
-  const compileCommand = `g++ -o ${outputPath} ${absolutePath}`;
+  const compileCommand = `g++ -std=c++23 -O2 -DONLINE_JUDGE -o ${outputPath} ${absolutePath}`;
 
   await executor.execute(compileCommand, {
     timeout: DEFAULT_TIMEOUT,

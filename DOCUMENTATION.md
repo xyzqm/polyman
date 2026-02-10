@@ -187,7 +187,8 @@ type CppSourceType =
   | 'cpp.ms2017'
   | 'cpp.ms2019'
   | 'cpp.clang++17'
-  | 'cpp.clang++20';
+  | 'cpp.clang++20'
+  | 'cpp.gcc14-64-msys2-g++23';
 
 type JavaSourceType = 'java.8' | 'java.11' | 'java.17' | 'java.21';
 

@@ -54,7 +54,7 @@ export async function uploadSolutions(
       else if (ext === '.c') sourceType = 'c.gcc11';
 
       await sdk.saveSolution(problemId, filename, code, solution.tag, {
-        sourceType,
+        sourceType: solution.sourceType ?? sourceType,
         checkExisting: false,
       });
       count++;
